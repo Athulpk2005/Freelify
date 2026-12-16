@@ -61,7 +61,7 @@ iex "& { $(iwr -useb 'https://raw.githubusercontent.com/Athulpk2005/Freelify/ref
 Mirror:
 
 ```ps1
-iex "& { $(iwr -useb 'https://athulpk2005.github.io/Freelify/run.ps1') } -m -new_theme"
+iex "& { $(iwr -useb 'https://cdn.jsdelivr.net/gh/Athulpk2005/Freelify@main/run.ps1') } -m -new_theme"
 ```
 
 </details>
@@ -85,7 +85,7 @@ iex "& { $(iwr -useb 'https://raw.githubusercontent.com/Athulpk2005/Freelify/ref
 Mirror:
 
 ```ps1
-iex "& { $(iwr -useb 'https://athulpk2005.github.io/Freelify/run.ps1') } -m -v 1.2.13.661.ga588f749 -confirm_spoti_recomended_over -block_update_on"
+iex "& { $(iwr -useb 'https://cdn.jsdelivr.net/gh/Athulpk2005/Freelify@main/run.ps1') } -m -v 1.2.13.661.ga588f749 -confirm_spoti_recomended_over -block_update_on"
 ```
 
 </details>

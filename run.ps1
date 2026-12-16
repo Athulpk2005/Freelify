@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param
 (
     [Parameter(HelpMessage = 'Latest recommended Spotify version for Windows 10+.')]
@@ -118,6 +118,9 @@ param
 
     [Parameter(HelpMessage = 'Do not create desktop shortcut.')]
     [switch]$no_shortcut,
+
+    [Parameter(HelpMessage = 'Enable sending new versions (opt-in)')]
+    [switch]$sendversion_on,
 
     [Parameter(HelpMessage = 'Disable sending new versions')]
     [switch]$sendversion_off,
@@ -606,9 +609,8 @@ function Get-Link {
         [string]$Repository = "Freelify"
     )
 
-    $pagesOwner = $Owner.ToLowerInvariant()
     switch ($mirror) {
-        $true { return "https://$pagesOwner.github.io/$Repository" + $endlink }
+        $true { return "https://cdn.jsdelivr.net/gh/$Owner/$Repository@main" + $endlink }
         default { return "https://raw.githubusercontent.com/$Owner/$Repository/main" + $endlink }
     }
 }
@@ -619,7 +621,7 @@ function CallLang($clg) {
 
     try {
         $response = (iwr -Uri (Get-Link -e "/scripts/installer-lang/$clg.ps1") -UseBasicParsing).Content
-        if ($mirror) { $response = [System.Text.Encoding]::UTF8.GetString($response) }
+        if ($response -is [byte[]]) { $response = [System.Text.Encoding]::UTF8.GetString($response) }
         Invoke-Expression $response
     }
     catch {
@@ -6203,7 +6205,7 @@ try {
             $spotify_binary = $spotifyExecutable
         }
 
-        If ($patched_by_freelify -match 'patched by freelify') {
+        If ($patched_by_freelify -match 'patched by (freelify|spotx)') {
             if ($test_bak_spa) {
                 Remove-Item $xpui_spa_patch -Recurse -Force
                 Rename-Item $bak_spa $xpui_spa_patch
@@ -6283,8 +6285,8 @@ try {
         # Forced exp
         extract -counts 'one' -method 'zip' -name 'xpui.js' -helper 'ForcedExp' -add $webjson.others.byfreelify.add
 
-        # Send new versions
-        if (!($sendversion_off)) {
+        # Send new versions (opt-in)
+        if ($sendversion_on -and !($sendversion_off)) {
             $checkVersion = $resources.CheckVersion
 
             if ($checkVersion -ne $null) {

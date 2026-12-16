@@ -4,7 +4,7 @@
 set param=-v 1.2.13.661.ga588f749 -confirm_spoti_recomended_over -block_update_on -no_pause
 
 set url='https://raw.githubusercontent.com/Athulpk2005/Freelify/refs/heads/main/run.ps1'
-set url2='https://athulpk2005.github.io/Freelify/run.ps1'
+set url2='https://cdn.jsdelivr.net/gh/Athulpk2005/Freelify@main/run.ps1'
 set tls=[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12;
 
 %SYSTEMROOT%\System32\WindowsPowerShell\v1.0\powershell.exe ^

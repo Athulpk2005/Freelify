@@ -1,0 +1,40 @@
+name: Lint PowerShell and JSON
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate PowerShell AST
+        shell: pwsh
+        run: |
+          $errs = $null
+          $null = [System.Management.Automation.Language.Parser]::ParseFile('run.ps1', [ref]$null, [ref]$errs)
+          if ($errs -and $errs.Count -gt 0) {
+            $errs | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+          foreach ($f in Get-ChildItem 'scripts/installer-lang/*.ps1') {
+            $content = Get-Content -LiteralPath $f.FullName -Raw -Encoding UTF8
+            $langErrs = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseInput($content, [ref]$null, [ref]$langErrs)
+            if ($langErrs -and $langErrs.Count -gt 0) {
+              Write-Error "$($f.Name): $($langErrs[0].Message)"
+              exit 1
+            }
+          }
+          Write-Host "PowerShell AST check passed"
+
+      - name: Validate JSON files
+        shell: pwsh
+        run: |
+          Get-Content -Raw 'patches/patches.json' | ConvertFrom-Json | Out-Null
+          Get-Content -Raw 'patches/Augmented translation/ru.json' | ConvertFrom-Json | Out-Null
+          Write-Host "JSON validation passed"
