@@ -1,7 +1,7 @@
 [PSCustomObject]@{
     Welcome         = "
 ╔══════════════════════════════════════╗
-║ Добро пожаловать в SpotX для Windows ║
+║ Добро пожаловать в Freelify для Windows ║
 ╚══════════════════════════════════════╝"
     Incorrect       = "Ой, некорректное значение,"
     Incorrect2      = "повторите ввод через"
@@ -19,7 +19,7 @@
     OldV3           = "Обновить ? [Y/N]"
     DelOrOver       = "Удалить текущую версию ({0}) или установить поверх? Y [Удалить] / N [Поверх]"
     DelSpotify      = "Удаление Spotify"
-    NewV2           = "Ваша версия Spotify ({0}) не тестировалась. Стабильная версия для SpotX — {1}"
+    NewV2           = "Ваша версия Spotify ({0}) не тестировалась. Стабильная версия для Freelify — {1}"
     NewV3           = "Продолжить с {0} (возможны ошибки) ? [Y/N]"
     Recom           = "Установить последнюю версию {0} ? [Y/N]"
     DownSpoti       = "Загружаю Spotify"
@@ -34,11 +34,11 @@
     ModSpoti        = "Модифицирую Spotify..."
     Error           = "Ошибка"
     FileLocBroken   = "Расположение файлов Spotify нарушено, удалите клиент Spotify и снова запустите скрипт"
-    Spicetify       = "Обнаружен Spicetify, он должен быть установлен после SpotX, открыть рекомендуемые действия в FAQ ? [Y/N]"
+    Spicetify       = "Обнаружен Spicetify, он должен быть установлен после Freelify, открыть рекомендуемые действия в FAQ ? [Y/N]"
     DefenderPrompt  = "Добавить исключения в Microsoft Defender для предотвращения ложных срабатываний? [Y/N]"
     DefenderAdded   = "Исключения добавлены в Microsoft Defender"
     DefenderFailed  = "Исключения не добавлены в Microsoft Defender"
-    NoRestore       = "SpotX уже был установлен, но файл для восстановления xpui.bak не найден. `nУдалите клиент Spotify и снова запустите Install.bat"
+    NoRestore       = "Freelify уже был установлен, но файл для восстановления xpui.bak не найден. `nУдалите клиент Spotify и снова запустите Install.bat"
     InstallComplete = "Установка завершена"
     PressAnyKey     = "Нажмите любую клавишу для выхода..."
 }

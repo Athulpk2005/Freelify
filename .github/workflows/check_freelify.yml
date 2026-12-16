@@ -1,5 +1,5 @@
-name: Check Spotx for the latest Spotify
-run-name: Check SpotX for Spotify ${{ inputs.version || 'latest' }}
+name: Check Freelify for the latest Spotify
+run-name: Check Freelify for Spotify ${{ inputs.version || 'latest' }}
 
 on:
   workflow_dispatch:
@@ -61,7 +61,7 @@ jobs:
         "installers=$(ConvertTo-Json -InputObject $installers -Compress)" | Out-File $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
   build:
-    name: Check SpotX (${{ matrix.arch }})
+    name: Check Freelify (${{ matrix.arch }})
     needs: prepare
     if: needs.prepare.outputs.installers != '[]'
     runs-on: windows-latest
@@ -70,8 +70,8 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.prepare.outputs.installers) }}
     steps:
-    - name: Run SpotX
-      id: spotx
+    - name: Run Freelify
+      id: freelify
       shell: powershell
       env:
         SPOTIFY_VERSION: ${{ needs.prepare.outputs.version }}
@@ -130,14 +130,14 @@ jobs:
           $parameters.last_x86_full = if ($arch -eq 'x86') { $version } else { '0.0.0.0' }
         }
 
-        $spotxUrl = "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_SHA/run.ps1"
-        $spotxPath = Join-Path $env:RUNNER_TEMP 'spotx.ps1'
-        Invoke-WebRequest -UseBasicParsing -Uri $spotxUrl -OutFile $spotxPath
-        $spotxScript = [scriptblock]::Create((Get-Content -LiteralPath $spotxPath -Raw -Encoding UTF8))
-        & $spotxScript @parameters
+        $freelifyUrl = "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_SHA/run.ps1"
+        $freelifyPath = Join-Path $env:RUNNER_TEMP 'freelify.ps1'
+        Invoke-WebRequest -UseBasicParsing -Uri $freelifyUrl -OutFile $freelifyPath
+        $freelifyScript = [scriptblock]::Create((Get-Content -LiteralPath $freelifyPath -Raw -Encoding UTF8))
+        & $freelifyScript @parameters
         'completed=true' | Out-File $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
-    - name: Report incomplete SpotX check
-      if: steps.spotx.outputs.completed != 'true'
+    - name: Report incomplete Freelify check
+      if: steps.freelify.outputs.completed != 'true'
       shell: powershell
-      run: throw 'SpotX stopped before completing the check'
+      run: throw 'Freelify stopped before completing the check'

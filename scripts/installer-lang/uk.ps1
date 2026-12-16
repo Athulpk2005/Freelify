@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔══════════════════════════════════════╗
-║ Ласкаво просимо до SpotX для Windows ║
+║ Ласкаво просимо до Freelify для Windows ║
 ╚══════════════════════════════════════╝"
     Incorrect       = "Упс, некоректне значення,"
     Incorrect2      = "введіть знову через "
@@ -37,8 +37,8 @@
     ModSpoti        = "Встановлення патчів на Spotify..."
     Error           = "Помилка"
     FileLocBroken   = "Помилки у шляху до файлів Spotify, видаліть клієнт та запустіть скрипт ще раз."
-    Spicetify       = "Spicetify detected, it must be installed after SpotX, open recommended actions in FAQ ? [Y/N]"
-    NoRestore       = "SpotX вже встановлено, але файл xpui.bak не знайдено. `nБудь-ласка, видаліть клієнт Spotify та запустіть скрипт ще раз."
+    Spicetify       = "Spicetify detected, it must be installed after Freelify, open recommended actions in FAQ ? [Y/N]"
+    NoRestore       = "Freelify вже встановлено, але файл xpui.bak не знайдено. `nБудь-ласка, видаліть клієнт Spotify та запустіть скрипт ще раз."
     InstallComplete = "встановлення завершене"
     PressAnyKey     = "Натисніть будь-яку клавішу, щоб вийти..."
 }

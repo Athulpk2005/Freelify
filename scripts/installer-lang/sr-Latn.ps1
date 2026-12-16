@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔══════════════════════════════╗
-║ Welcome to SpotX for Windows ║
+║ Welcome to Freelify for Windows ║
 ╚══════════════════════════════╝"
     Incorrect       = "Ups, netačna vrednost,"
     Incorrect2      = "unesite ponovo za "
@@ -37,8 +37,8 @@
     ModSpoti        = "Krpljenje Spotify-ja..."
     Error           = "Greška"
     FileLocBroken   = "Lokacija fajlova Spotify-ja je narušena, deinstalirajte klijent, pa pokrenite skriptu ponovo"
-    Spicetify       = "Detektovan je Spicetify koji mora biti instaliran nakon SpotX-a, otvori preporučene akcije u FAQ-u? [Y/N]"
-    NoRestore       = "SpotX je već bio instaliran, xpui.bak nije pronađen. `nMolimo deinstalirajte Spotify klijent i pokrenite Install.bat ponovo"
+    Spicetify       = "Detektovan je Spicetify koji mora biti instaliran nakon Freelify-a, otvori preporučene akcije u FAQ-u? [Y/N]"
+    NoRestore       = "Freelify je već bio instaliran, xpui.bak nije pronađen. `nMolimo deinstalirajte Spotify klijent i pokrenite Install.bat ponovo"
     InstallComplete = "instalacija završena"
     PressAnyKey     = "Pritisnite bilo koji taster da izađete..."
 }

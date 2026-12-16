@@ -1,7 +1,7 @@
 [PSCustomObject]@{
     Welcome         = "
 ╔════════════════════════════════╗
-║ Dobro došli u SpotX za Windows ║
+║ Dobro došli u Freelify za Windows ║
 ╚════════════════════════════════╝"
     Incorrect       = "Ups, netočna vrijednost,"
     Incorrect2      = "unesite ponovno za"
@@ -19,7 +19,7 @@
     OldV3           = "Želite li nadograditi? [Y/N]"
     DelOrOver       = "Ukloniti trenutačno izdanje ({0}) ili instalirati preko njega? Y [Ukloni] / N [Instaliraj preko]"
     DelSpotify      = "Deinstalacija Spotifyja"
-    NewV2           = "Vaše izdanje Spotifyja ({0}) još nije ispitano, stabilno izdanje za SpotX je {1}"
+    NewV2           = "Vaše izdanje Spotifyja ({0}) još nije ispitano, stabilno izdanje za Freelify je {1}"
     NewV3           = "Nastaviti s verzijom {0} (moguće su greške)? [Y/N]"
     Recom           = "Instalirati najnovije izdanje {0}? [Y/N]"
     DownSpoti       = "Preuzimanje Spotifyja"
@@ -34,11 +34,11 @@
     ModSpoti        = "Primjena zakrpa za Spotify..."
     Error           = "Pogreška"
     FileLocBroken   = "Lokacija datoteka Spotifyja je neispravna, deinstalirajte Spotify klijent i ponovno pokrenite skriptu"
-    Spicetify       = "Spicetify je otkriven i mora biti instaliran nakon SpotX-a, otvoriti preporučene radnje u FAQ-u? [Y/N]"
+    Spicetify       = "Spicetify je otkriven i mora biti instaliran nakon Freelify-a, otvoriti preporučene radnje u FAQ-u? [Y/N]"
     DefenderPrompt  = "Dodati izuzetke u Microsoft Defender radi sprječavanja lažnih upozorenja? [Y/N]"
     DefenderAdded   = "Izuzeci su dodani u Microsoft Defender"
     DefenderFailed  = "Izuzeci nisu dodani u Microsoft Defender"
-    NoRestore       = "SpotX je već prije instaliran, xpui.bak nije pronađen, `nDeinstalirajte Spotify klijent i ponovno pokrenite Install.bat"
+    NoRestore       = "Freelify je već prije instaliran, xpui.bak nije pronađen, `nDeinstalirajte Spotify klijent i ponovno pokrenite Install.bat"
     InstallComplete = "instalacija dovršena"
     PressAnyKey     = "Pritisnite bilo koju tipku za izlaz..."
 }

@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔════════════════════════════════════════════╗
-║ Üdvözöllek a SpotX Windowsos telepítőjében ║
+║ Üdvözöllek a Freelify Windowsos telepítőjében ║
 ╚════════════════════════════════════════════╝"
     Incorrect       = "Hoppá, helytelen érték,"
     Incorrect2      = "Próbáld újra "
@@ -37,8 +37,8 @@
     ModSpoti        = "Spotify patchelése..."
     Error           = "Hiba"
     FileLocBroken   = "A Spotify fájlok sérültek, távolítsa el a klienst, és futtassa újra a szkriptet."
-    Spicetify       = "Spicetify detected, it must be installed after SpotX, open recommended actions in FAQ ? [Y/N]"
-    NoRestore       = "A SpotX már telepítve van, az xpui.bak nem található. `nTávolítsa el a Spotify klienst, és futtassa újra az Install.bat fájlt."
+    Spicetify       = "Spicetify detected, it must be installed after Freelify, open recommended actions in FAQ ? [Y/N]"
+    NoRestore       = "A Freelify már telepítve van, az xpui.bak nem található. `nTávolítsa el a Spotify klienst, és futtassa újra az Install.bat fájlt."
     InstallComplete = "Telepítés befejeződött"
     PressAnyKey     = "Nyomjon meg egy gombot a kilépéshez..."
 }

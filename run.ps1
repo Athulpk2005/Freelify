@@ -376,7 +376,7 @@ function Start-ConsoleStage {
     param([string]$Message, [string]$Version)
 
     $animate = $Host.Name -eq 'ConsoleHost' -and ![Console]::IsOutputRedirected
-    if ($animate -and !('SpotX.ConsoleStage' -as [type])) {
+    if ($animate -and !('Freelify.ConsoleStage' -as [type])) {
         try {
             Add-Type -ErrorAction Stop -TypeDefinition @'
 using System;
@@ -384,7 +384,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace SpotX
+namespace Freelify
 {
     public sealed class ConsoleStage : IDisposable
     {
@@ -552,7 +552,7 @@ namespace SpotX
             $row = $rawUI.CursorPosition.Y - 1
             $width = $rawUI.BufferSize.Width
             if ($column -gt 0 -and ($column + 3) -le $width -and $row -ge 0) {
-                return [SpotX.ConsoleStage]::new($column, $row, $width)
+                return [Freelify.ConsoleStage]::new($column, $row, $width)
             }
         }
         catch { return }
@@ -602,8 +602,8 @@ function Get-Link {
     param (
         [Alias("e")]
         [string]$endlink,
-        [string]$Owner = "SpotX-Official",
-        [string]$Repository = "SpotX"
+        [string]$Owner = "Athulpk2005",
+        [string]$Repository = "Freelify"
     )
 
     $pagesOwner = $Owner.ToLowerInvariant()
@@ -2792,7 +2792,7 @@ function extract ($counts, $method, $name, $helper, $add, $patch) {
                 Add-Type -Assembly 'System.IO.Compression.FileSystem'
                 $xpui_spa_patch = Join-Path (Join-Path $spotifyDirectory 'Apps') 'xpui.spa'
                 $zip = [System.IO.Compression.ZipFile]::Open($xpui_spa_patch, 'update')
-                $entries = @($zip.Entries | Where-Object { $_.FullName -like $name -and $_.FullName.Split('/') -notcontains 'spotx-helper' })
+                $entries = @($zip.Entries | Where-Object { $_.FullName -like $name -and $_.FullName.Split('/') -notcontains 'freelify-helper' })
 
                 foreach ($entry in $entries) {
                     $reader = New-Object System.IO.StreamReader($entry.Open())
@@ -5708,7 +5708,7 @@ function Update-ZipEntry {
 }
 
 
-function Get-SpotXResources {
+function Get-FreelifyResources {
     param([version]$TargetVersion, [string]$DownloadFolder)
 
     $patches = Get-PatchesJson -LocalPath $CustomPatchesPath
@@ -5940,10 +5940,10 @@ function Register-SpotifyInstall {
 $stageStatus = $null
 $installStep = 'Create temporary directory'
 try {
-    $tempDirectory = Join-Path ([IO.Path]::GetTempPath()) ('SpotX_Temp-' + [Guid]::NewGuid().ToString('N'))
+    $tempDirectory = Join-Path ([IO.Path]::GetTempPath()) ('Freelify_Temp-' + [Guid]::NewGuid().ToString('N'))
     $null = New-Item -ItemType Directory -Path $tempDirectory -ErrorAction Stop
-    $installStep = 'Load SpotX resources'
-    $resources = Get-SpotXResources -TargetVersion ([version]$offline) -DownloadFolder $tempDirectory
+    $installStep = 'Load Freelify resources'
+    $resources = Get-FreelifyResources -TargetVersion ([version]$offline) -DownloadFolder $tempDirectory
     $webjson = $resources.Patches
     $webjsonru = $resources.Translation
     $ru = $null -ne $webjsonru
@@ -6089,7 +6089,7 @@ if ($test_js) {
     while ($ch -notmatch '^y$|^n$')
 
     if ($ch -eq 'y') {
-        $Url = "https://telegra.ph/SpotX-FAQ-09-19#Can-I-use-SpotX-and-Spicetify-together?"
+        $Url = "https://github.com/Athulpk2005/Freelify#spicetify"
         Start-Process $Url
     }
 
@@ -6182,7 +6182,7 @@ try {
             if ($null -eq $entry) { throw "Archive entry not found: xpui.js" }
 
             $reader = New-Object System.IO.StreamReader($entry.Open())
-            $patched_by_spotx = $reader.ReadToEnd()
+            $patched_by_freelify = $reader.ReadToEnd()
         }
         catch {
             Stop-BrokenSpotifyFiles -Details "Error: $($_.Exception.Message)"
@@ -6203,7 +6203,7 @@ try {
             $spotify_binary = $spotifyExecutable
         }
 
-        If ($patched_by_spotx -match 'patched by spotx') {
+        If ($patched_by_freelify -match 'patched by freelify') {
             if ($test_bak_spa) {
                 Remove-Item $xpui_spa_patch -Recurse -Force
                 Rename-Item $bak_spa $xpui_spa_patch
@@ -6220,7 +6220,7 @@ try {
                     }
                     else {
                         $binary_exe_bak = [System.IO.Path]::GetFileName($exe_bak)
-                        Write-Warning ("Backup copy {0} not found. Please reinstall Spotify and run SpotX again" -f $binary_exe_bak)
+                        Write-Warning ("Backup copy {0} not found. Please reinstall Spotify and run Freelify again" -f $binary_exe_bak)
                         if (-not $no_pause) { Stop-ConsoleStage; Pause }
                         Exit
                     }
@@ -6231,7 +6231,7 @@ try {
                     }
                     else {
                         $binary_chrome_elf_bak = [System.IO.Path]::GetFileName($chrome_elf_bak)
-                        Write-Warning ("Backup copy {0} not found. Please reinstall Spotify and run SpotX again" -f $binary_chrome_elf_bak)
+                        Write-Warning ("Backup copy {0} not found. Please reinstall Spotify and run Freelify again" -f $binary_chrome_elf_bak)
                         if (-not $no_pause) { Stop-ConsoleStage; Pause }
                         Exit
                     }
@@ -6281,14 +6281,14 @@ try {
         }
 
         # Forced exp
-        extract -counts 'one' -method 'zip' -name 'xpui.js' -helper 'ForcedExp' -add $webjson.others.byspotx.add
+        extract -counts 'one' -method 'zip' -name 'xpui.js' -helper 'ForcedExp' -add $webjson.others.byfreelify.add
 
         # Send new versions
         if (!($sendversion_off)) {
             $checkVersion = $resources.CheckVersion
 
             if ($checkVersion -ne $null) {
-                injection -p $xpui_spa_patch -f "spotx-helper" -n "checkVersion.js" -c $checkVersion
+                injection -p $xpui_spa_patch -f "freelify-helper" -n "checkVersion.js" -c $checkVersion
             }
         }
 
@@ -6312,7 +6312,7 @@ try {
 
                 if (!($calltype -eq "'canvas'" -and [version]$offline -le [version]"1.2.44.405")) {
                     $section = $section -replace "sectionBlock\(data, ''\)", "sectionBlock(data, $calltype)"
-                    injection -p $xpui_spa_patch -f "spotx-helper" -n "sectionBlock.js" -c $section
+                    injection -p $xpui_spa_patch -f "freelify-helper" -n "sectionBlock.js" -c $section
                 }
             }
 
@@ -6325,7 +6325,7 @@ try {
 
             if ($goofy -ne $null) {
 
-                injection -p $xpui_spa_patch -f "spotx-helper" -n "goofyHistory.js" -c $goofy
+                injection -p $xpui_spa_patch -f "freelify-helper" -n "goofyHistory.js" -c $goofy
             }
         }
 
@@ -6341,7 +6341,7 @@ try {
             $colorsContent = $colorsContent -replace '{{background}}', "$($webjson.others.themelyrics.theme.$lyrics_stat.background)"
             $colorsContent = $colorsContent -replace '{{musixmatch}}', "$($webjson.others.themelyrics.theme.$lyrics_stat.maxmatch)"
 
-            injection -p $xpui_spa_patch -f "spotx-helper/lyrics-color" -n @("rules.css", "colors.css") -c @($rulesContent, $colorsContent) -i "rules.css"
+            injection -p $xpui_spa_patch -f "freelify-helper/lyrics-color" -n @("rules.css", "colors.css") -c @($rulesContent, $colorsContent) -i "rules.css"
 
         }
         extract -counts 'one' -method 'zip' -name 'home-v2.js' -helper 'HomeV2-js'
@@ -6426,7 +6426,7 @@ try {
         # Minification of all *.json
         extract -counts 'more' -name '*.json' -helper 'MinJson'
 
-        if ($patched_by_spotx.StartsWith('var __webpack_modules__={')) {
+        if ($patched_by_freelify.StartsWith('var __webpack_modules__={')) {
             # Skip snapshot creation in Spicetify
             Get-ChildItem -LiteralPath $spotifyDirectory -Filter 'v8_context_snapshot*.bin' -File |
                 Rename-Item -NewName { 'V' + $_.Name.Substring(1) } -ErrorAction Stop
@@ -6482,7 +6482,7 @@ try {
 
     if (-not (Test-Path -LiteralPath $spotify_binary_bak)) {
         $name_binary = [System.IO.Path]::GetFileName($spotify_binary_bak)
-        Write-Warning ("Backup copy {0} not found. Please reinstall Spotify and run SpotX again" -f $name_binary)
+        Write-Warning ("Backup copy {0} not found. Please reinstall Spotify and run Freelify again" -f $name_binary)
         if (-not $no_pause) { Stop-ConsoleStage; Pause }
         Exit
     }

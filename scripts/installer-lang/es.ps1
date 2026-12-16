@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔═════════════════════════════════════════════╗
-║ Le damos la bienvenida a SpotX para Windows ║
+║ Le damos la bienvenida a Freelify para Windows ║
 ╚═════════════════════════════════════════════╝"
     Incorrect       = "Ufff, un valor incorrecto,"
     Incorrect2      = "introduzca nuevamente el valor "
@@ -37,8 +37,8 @@
     ModSpoti        = "Parcheando Spotify..."
     Error           = "Error"
     FileLocBroken   = "La ubicación de los archivos de Spotify no funciona; desinstale el cliente y vuelva a ejecutar el script"
-    Spicetify       = "Spicetify detectado, debe ser instalado después de SpotX, abrir acciones recomendadas en las preguntas frecuentes? [Y/N]"
-    NoRestore       = "SpotX ya ha sido instalado, xpui.bak no se encuentra. `nDesinstale el cliente de Spotify y ejecute Install.bat de nuevo"
+    Spicetify       = "Spicetify detectado, debe ser instalado después de Freelify, abrir acciones recomendadas en las preguntas frecuentes? [Y/N]"
+    NoRestore       = "Freelify ya ha sido instalado, xpui.bak no se encuentra. `nDesinstale el cliente de Spotify y ejecute Install.bat de nuevo"
     InstallComplete = "Instalación completada"
     PressAnyKey     = "Presione cualquier tecla para salir..."
 }

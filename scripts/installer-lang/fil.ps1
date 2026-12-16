@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔═══════════════════════════════════════════════╗
-║ Maligayang pagdating sa SpotX para sa Windows ║
+║ Maligayang pagdating sa Freelify para sa Windows ║
 ╚═══════════════════════════════════════════════╝"
     Incorrect       = "Oops, maling halaga,"
     Incorrect2      = "subukang muli sa pamamagitan ng "
@@ -37,8 +37,8 @@
     ModSpoti        = "Pinapatch ang Spotify..."
     Error           = "May nangyaring mali"
     FileLocBroken   = "Ang lokasyon ng mga file ng Spotify ay sira, mag-uninstall ng Spotify client at patakbuhin muli ang script."
-    Spicetify       = "Nakadetect ang Spicetify, ito ay dapat na mai-install pagkatapos ng SpotX, buksan ang rekomendadong mga hakbang sa FAQ? [Y/N]"
-    NoRestore       = "Nakainstall na ang SpotX, hindi nakita ang xpui.bak. `nMangyaring mag-uninstall ng Spotify client at patakbuhin muli ang Install.bat"
+    Spicetify       = "Nakadetect ang Spicetify, ito ay dapat na mai-install pagkatapos ng Freelify, buksan ang rekomendadong mga hakbang sa FAQ? [Y/N]"
+    NoRestore       = "Nakainstall na ang Freelify, hindi nakita ang xpui.bak. `nMangyaring mag-uninstall ng Spotify client at patakbuhin muli ang Install.bat"
     InstallComplete = "Ang pag-install ay tapos na"
     PressAnyKey     = "Pindutin ang anumang key upang lumabas..."
 }

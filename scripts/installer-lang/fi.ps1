@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔═══════════════════════════════╗
-║ Tervetuloa SpotX:n Windowsiin ║
+║ Tervetuloa Freelify:n Windowsiin ║
 ╚═══════════════════════════════╝"
     Incorrect       = "Hupsista, väärä arvo,"
     Incorrect2      = "Syötä uudelleen "
@@ -37,8 +37,8 @@
     ModSpoti        = "Paikataan Spotifyn tiedostoja..."
     Error           = "Virhe"
     FileLocBroken   = "Spotify-tiedostojen sijainti on rikki, asenna spotify uudelleen ja suorita komentosarja uudelleen"
-    Spicetify       = "Spicetify detected, it must be installed after SpotX, open recommended actions in FAQ ? [Y/N]"
-    NoRestore       = "SpotX on jo asennettu, xpui.bak tiedostoa ei löynyt. `nAsenna spotify uudelleen ja suorita Install.bat tiedosto uudelleen"
+    Spicetify       = "Spicetify detected, it must be installed after Freelify, open recommended actions in FAQ ? [Y/N]"
+    NoRestore       = "Freelify on jo asennettu, xpui.bak tiedostoa ei löynyt. `nAsenna spotify uudelleen ja suorita Install.bat tiedosto uudelleen"
     InstallComplete = "asennus suoritettu"
     PressAnyKey     = "Paina mitä tahansa näppäintä poistuaksesi..."
 }

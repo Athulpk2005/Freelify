@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔════════════════════════════════╗
-║ 欢迎使用 SpotX 的 Windows 版本 ║
+║ 欢迎使用 Freelify 的 Windows 版本 ║
 ╚════════════════════════════════╝"
     Incorrect       = "糟糕，不正确的参数,"
     Incorrect2      = "请重新输入 "
@@ -37,8 +37,8 @@
     ModSpoti        = "修补 Spotify..."
     Error           = "错误"
     FileLocBroken   = "Spotify 文件已损坏，请请卸载客户端并重新运行脚本"
-    Spicetify       = "检测到 Spicetify，它必须在安装 SpotX 后进行安装。是否启用 FAQ 中的建议操作？ [Y/N]"
-    NoRestore       = "SpotX 已经安装，但是找不到文件 xpui.bak . `n请重新安装 Spotify 客户端后再次运行 install.bat"
+    Spicetify       = "检测到 Spicetify，它必须在安装 Freelify 后进行安装。是否启用 FAQ 中的建议操作？ [Y/N]"
+    NoRestore       = "Freelify 已经安装，但是找不到文件 xpui.bak . `n请重新安装 Spotify 客户端后再次运行 install.bat"
     InstallComplete = "安装完成"
     PressAnyKey     = "按任意键退出..."
 }

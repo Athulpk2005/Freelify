@@ -4,7 +4,7 @@
     DefenderFailed  = "Microsoft Defender exclusions were not added"
     Welcome         = "
 ╔═══════════════════════════╗
-║ SpotX Windows用にようこそ ║
+║ Freelify Windows用にようこそ ║
 ╚═══════════════════════════╝"
     Incorrect       = "無効な値です"
     Incorrect2      = "再入力してください"
@@ -37,8 +37,8 @@
     ModSpoti        = "Spotify にパッチ適用中..."
     Error           = "エラー"
     FileLocBroken   = "Spotify のファイルの場所が壊れています。Spotify クライアントをアンインストールし再度スクリプトを実行してください"
-    Spicetify       = "Spicetify が検出されましたが、SpotX の後にインストールする必要があります。推奨方法の解説ページを開きますか? [Y/N]"
-    NoRestore       = "SpotXはインストール済みですが xpui.bak が見つかりません。`nSpotify クライアントをアンインストールし、再度 Install.bat を実行してください"
+    Spicetify       = "Spicetify が検出されましたが、Freelify の後にインストールする必要があります。推奨方法の解説ページを開きますか? [Y/N]"
+    NoRestore       = "Freelifyはインストール済みですが xpui.bak が見つかりません。`nSpotify クライアントをアンインストールし、再度 Install.bat を実行してください"
     InstallComplete = "インストール完了"
     PressAnyKey     = "終了するには何かキーを押してください..."
 }
