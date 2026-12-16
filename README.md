@@ -5,7 +5,7 @@
 </p>
 
 <h2 align="center">
-  <b>Ad-Free Patcher for Spotify Desktop Client on Windows</b>
+  <b>Ad-Free Patcher for Spotify Desktop Client on Windows — v1.0.0</b>
 </h2>
 
 <p align="center">
